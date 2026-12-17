@@ -21,9 +21,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # GitHub-hosted for now. The self-hosted runners (arc pods for Linux, the
-        # win11 KubeVirt guest) are free where these are metered, and go back in
-        # here once they are working again.
+        # GitHub-hosted, and staying that way. This repo is public, so hosted
+        # minutes cost nothing, and a self-hosted runner would execute fork
+        # pull requests inside the homelab. selfhosted's runner installers
+        # refuse public repos.
         os: [ubuntu-latest, windows-latest, macos-latest]
 
     runs-on: ${{ matrix.os }}
